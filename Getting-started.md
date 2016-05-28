@@ -1,0 +1,97 @@
+This guide helps you compiling and running example programs as well as creating own programs. It isn't bound to any specific IDE, of course you can use one. Beside the standard developing method that is described in this document, we're going to offer another method in the future. It will follow the language workbench approach by using mbeddr. Even then its good to read this guide first.
+
+# Prerequisites
+- Knowledge about OSEK (tasks, oil files, alarms etc.)
+- Lego Mindstroms EV3 (no need to flash any firmware/bios etc.)
+- micro SD card (FAT32) + reader (EV3 starts your program from the micro SD card out of the box)
+- Linux (we used Manjaro 15. Windows + cygwin might work too?)
+- EV3console adapter (optional, for debugging purposes)
+
+# Setting up the toolchain for compiling and running programs
+
+First of all you need to install the following packages
+- make
+- arm-none-eabi-binutils
+- arm-none-eabi-gcc
+- arm-none-eabi-newlib
+- uboot-tools
+- wine
+- wine-mono
+- wine-staging
+- picocom (optional. Useful for debugging)
+
+Now you should download ev3OSEK. Clone it with git or download it with your browser by using the files provided in the releases tab.
+
+# Build and run programs (using example projects first)
+
+Now you need at least a micro SD card.
+
+Open a shell. Chane directory to `../newlib`. Run `make`. This steps needs to be done only once.
+
+[1] I've got 2 servo motors, 1 light sensor and 1 touch sensor handy. Fine you're able to build and run the linefollower example program. You will see your EV3 following dark thick lines on a brighter backround (the edge of a carpet may be sufficient). Run a shell and change the directory to `../example/linefollower`.
+[2] If you haven't got those sensors, you won't see if the programm is running properly. In that case, if you have an EV3console adapter (sensor port to usb connector) follow the instructions as explained in the debugging section below first. After that open your shell and browse to `../example/AlarmTwoTasksResource` instead.
+[3] If you don't have any of these items, just continue with any example. However you won't see anything happen after running the example programs.
+
+Now continue reading and skip [ ]-paragraphs that don't have the number you've choosen.
+
+Within an example project folder all you have to do now is running `make`. If the build process was successfully the boot.scr file and *.bin file will be created (+ some others u don't need to care about). Now copy both (!) files to a micro SD card. Possibly override exising files. Make sure that the card uses the FAT32 file system.
+
+Turn off your EV3.
+
+[1]
+Prepare your linefollower. [Here](Example projects) is described how.
+[/1]
+
+[2]
+Connect the EV3console as described in the debugging section and start picocom.
+[/2]
+
+Insert the micro SD card into the EV3.
+
+Turn on the brick. Your program will be started.
+
+[1] Press the touch button (don't press too short). See what happens. [/1]
+
+[2] Picocom should print some "starting task" and "terminating task" messages. [/2]
+
+[3] You probably won't see anything happen. [/3]
+
+Press the top left button to turn off the brick.
+
+Now you're ready for your first own ev3OSEK programm. Even if you didn't use the linefollower example or the debugging features yet. Your own program might use sensors you own. If not done yet, continue with the debugging section.
+
+# Debugging
+
+For debugging you need the picocom tool and the EV3console adapter. This allows you to send messages to your development system. Within ev3OSEK programms one can call `printf("my debug message\n\r")`. This message will be shown within the picocom shell.
+
+Preferably you should connect the EV3console adapter with the port 1 (!) of the EV3 and a USB port of your development system before you start your application.
+
+After that run the following command within a shell `sudo picocom --databits 8 --stopbits 1 --baud 115200 --parity n --f n /dev/ttyUSB0`. Maybe you have to adjust the last parameter.
+
+Now you can run your program as described above.
+
+# Build your own program
+
+Firstly create a new folder for your project within the examples folder or duplicate an example project folder and adjust it according to your wishes.
+
+You as a developer come in contact with these artifacts within an project:
+- oil file
+- c files
+- ECRobot-C-API
+- makefile
+
+Within the oil file you specify every relevant information like the existing tasks, resources, alarms and so on. Those information are used to create the underlying rtos (especially the scheduling algorithm).
+
+Within the c-files you're implementing your tasks and using the things you specified in the oil file. Including `ecrobot_interface.h` into your source files gives you access to the [ECRobot-C-API](ECRobot-C-API). This offers you the ability to interact with sensors and the servo motors.
+
+Within the makefile you need to make changes before your run make. Correct the name of your project, the names of your source files and the name of the oil file.
+
+Now it's your turn. Develop your programs source code.
+
+After that, building your own project is as easy as building example projects. Just run `make` within your project.
+
+Currently only one program can be stored on a SD card at once.
+
+# Life hack
+
+Manually copying the *.scr and *.bin file on the sd card is really annyoing, isn't it? Create a folder called `sd` withing `/mnt/`. Then the makefile is trying to save both files directly to your micro SD card. Root access is needed. Existing *.scr and *.bin files will be deleted.
