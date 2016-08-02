@@ -4,21 +4,25 @@ This guide helps you compiling and running example programs as well as creating 
 - Knowledge about OSEK (tasks, oil files, alarms etc.)
 - Lego Mindstroms EV3 (no need to flash any firmware/bios etc.)
 - micro SD card (FAT32) + reader (EV3 starts your program from the micro SD card out of the box)
-- Linux (we used Manjaro 15. Windows + cygwin might work too?)
+- Linux (we used Manjaro 15 or Debian 8. Windows + cygwin might work too?)
 - EV3console adapter (optional, for debugging purposes)
 
 # Setting up the toolchain for compiling and running programs
 
-First of all you need to install the following packages
+First of all you need to install the following packages (in Brackets for corresponding package in Debian)
 - make
-- arm-none-eabi-binutils
-- arm-none-eabi-gcc
-- arm-none-eabi-newlib
-- uboot-tools
+- arm-none-eabi-binutils (binutils-arm-none-eabi)
+- arm-none-eabi-gcc (gcc-arm-none-eabi)
+- arm-none-eabi-newlib (libnewlib-arm-none-eabi)
+- uboot-tools (u-boot-tools)
 - wine
-- wine-mono
-- wine-staging
+- wine-mono (not installed)
+- wine-staging (not installed)
 - picocom (optional. Useful for debugging)
+
+`apt-get install make binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi u-boot-tools`
+
+If you are running a 64 bit Debian, you also need to run `dpkg --add-architecture i386 && apt-get update && apt-get install wine32`.
 
 Now you should download ev3OSEK. Clone it with git or download it with your browser by using the files provided in the releases tab.
 
