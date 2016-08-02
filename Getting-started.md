@@ -18,7 +18,7 @@ First of all you need to install the following packages (in Brackets for corresp
 - wine
 - wine-mono (not installed)
 - wine-staging (not installed)
-- picocom (optional. Useful for debugging)
+- picocom - optional, useful for debugging
 
 `apt-get install make binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi u-boot-tools`
 
