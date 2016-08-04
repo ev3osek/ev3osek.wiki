@@ -20,7 +20,7 @@ First of all you need to install the following packages (in Brackets for corresp
 - wine-staging (not installed)
 - picocom - optional, useful for debugging
 
-`apt-get install make binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi u-boot-tools`
+`apt-get install make binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi u-boot-tools wine`
 
 If you are running a 64 bit Debian, you also need to run `dpkg --add-architecture i386 && apt-get update && apt-get install wine32`.
 
