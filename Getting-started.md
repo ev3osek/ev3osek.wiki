@@ -9,7 +9,7 @@ This guide helps you compiling and running example programs as well as creating 
 
 # Setting up the toolchain for compiling and running programs
 
-First of all you need to install the following packages (in Brackets for corresponding package in Debian)
+First of all you need to install the following packages (in brackets the corresponding package in Debian)
 - make
 - arm-none-eabi-binutils (binutils-arm-none-eabi)
 - arm-none-eabi-gcc (gcc-arm-none-eabi)
@@ -25,6 +25,10 @@ First of all you need to install the following packages (in Brackets for corresp
 If you are running a 64 bit Debian, you also need to run `dpkg --add-architecture i386 && apt-get update && apt-get install wine32`.
 
 Now you should download ev3OSEK. Clone it with git or download it with your browser by using the files provided in the releases tab.
+
+## Installing mbeddr
+
+You can also use the IDE mbeddr IDE. Follow the instructions for install at [http://mbeddr.com/download.html](http://mbeddr.com/download.html). You also need the tools mentioned above.
 
 # Build and run programs (using example projects first)
 
@@ -98,4 +102,10 @@ Currently only one program can be stored on a SD card at once.
 
 # Life hack
 
-Manually copying the *.scr and *.bin file on the sd card is really annyoing, isn't it? Create a folder called `sd` withing `/mnt/`. Then the makefile is trying to save both files directly to your micro SD card. Root access is needed. Existing *.scr and *.bin files will be deleted.
+Manually copying the *.scr and *.bin file on the sd card is really annoying, isn't it? Create a folder called `sd` withing `/mnt/`. Then the makefile is trying to save both files directly to your micro SD card. Root access is needed. Existing *.scr and *.bin files will be deleted.
+
+# Build and run programs using mbeddr
+
+## Using example projects
+
+Check out the whole project and open the solution under the oil-mps directory with mbeddr. Open the BuildConfiguration of the model you want to create and adjust the path to your ev3osek-directory. This is important for the generated project's makefile to find the EV3OSEK-makefile. Then right-click on the model and select [Rebuild]. The project will then be generated, output to [git-directory]/oil-mps/solutions/[solution name - oil.sandbox in our case]/source_gen/[project - oil/Sandbox/[project] in our case]/, made, and also copied to an inserted sd-card as described in the life hack. Now insert the SD-card into your EV3 and have fun!
