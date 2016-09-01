@@ -108,4 +108,15 @@ Manually copying the *.scr and *.bin file on the sd card is really annoying, isn
 
 ## Using example projects
 
-Check out the whole project and open the solution under the oil-mps directory with mbeddr. Open the BuildConfiguration of the model you want to create and adjust the path to your ev3osek-directory. This is important for the generated project's makefile to find the EV3OSEK-makefile. Then right-click on the model and select [Rebuild]. The project will then be generated, output to [git-directory]/oil-mps/solutions/[solution name - oil.sandbox in our case]/source_gen/[project - oil/Sandbox/[project] in our case]/, made, and also copied to an inserted sd-card as described in the life hack. Now insert the SD-card into your EV3 and have fun!
+Check out the whole project and open the solution under the oil-mps directory with mbeddr. Open the BuildConfiguration of the model you want to create and adjust the path to your ev3osek-directory. This is important for the generated project's makefile to find the EV3OSEK-makefile. Then right-click on the model and select [Rebuild Model]. The project will then be generated, output to [git-directory]/oil-mps/solutions/[solution name - oil.sandbox in our case]/source_gen/[project - oil/Sandbox/[project] in our case]/, made, and also copied to an inserted sd-card as described in the life hack. Now insert the SD-card into your EV3 and have fun!
+
+## Create new projects
+
+1. Check out the whole GitHub-project and open the solution under the oil-mps directory with mbeddr.
+2. Right-click on the solution and create a new Model.
+3. In the Model properties dialog under Used Languages add `com.mbeddr.core` and `de.whz.osek`and `de.whz.osek.mindstorms`.
+4. Right-click on the new Model and add minimum the three New Roots `Implementation Module`, `OilFile` and `BuildConfiguration`.
+5. In the OilFile you will have to declare your system environment.
+6. In the Implementation Module(s) you write your code. Add the OilFile in the Imports-section to access the declared Tasks, Events, Resources and Counters. Simply use them. You don't need the declaration stuff of normal OSEK-C-Code, the Generator will insert it for you. 
+7. In the BuildConfiguration add `EV3` as platform and `OsekExecutable` as Binary. Add the OilFile and the Implementation Module to the OsekExecutable's modules.
+8. Right-click on the Model and select [Rebuild Model]. The output will be stored under the solution's directory in the source_gen folder. and copied to an inserted SD-card.
