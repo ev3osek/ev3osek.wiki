@@ -118,5 +118,5 @@ Check out the whole project and open the solution under the oil-mps directory wi
 4. Right-click on the new Model and add minimum the three New Roots `Implementation Module`, `OilFile` and `BuildConfiguration`.
 5. In the OilFile you will have to declare your system environment.
 6. In the Implementation Module(s) you write your code. Add the OilFile in the Imports-section to access the declared Tasks, Events, Resources and Counters. Simply use them. You don't need the declaration stuff of normal OSEK-C-Code, the Generator will insert it for you. 
-7. In the BuildConfiguration add `EV3` as platform and `OsekExecutable` as Binary. Add the OilFile and the Implementation Module to the OsekExecutable's modules.
+7. In the BuildConfiguration add `EV3` as platform and `OsekExecutable` as Binary. Add the OilFile and the Implementation Module as well as all used External Modules to the OsekExecutable's modules.
 8. Right-click on the Model and select [Rebuild Model]. The output will be stored under the solution's directory in the source_gen folder. and copied to an inserted SD-card.
