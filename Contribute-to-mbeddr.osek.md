@@ -1,3 +1,0 @@
-Attention: This site is under construction and only a collection of notes!
-
-* Currently it is only possible to work with one Oilfile. Oilfile is required to extend Chunk (actually Module), because all Chunk.visibleContentsOfType(conceptNode<> targetConcept) (to which referenced Tasks, Events and Resources belong) are collected from this.contentFromImportedChunks(conceptNode<> targetConcept), which gathers only contents from imports of type Chunk.
